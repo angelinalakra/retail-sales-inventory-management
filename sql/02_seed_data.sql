@@ -1,0 +1,103 @@
+USE retail_management;
+
+INSERT INTO customers(full_name,email,phone,city) VALUES
+('Aarav Sharma','aarav@example.com','9876500001','Nagpur'),
+('Diya Patil','diya@example.com','9876500002','Pune'),
+('Kabir Mehta','kabir@example.com','9876500003','Mumbai'),
+('Ananya Rao','ananya@example.com','9876500004','Bengaluru'),
+('Ishaan Gupta','ishaan@example.com','9876500005','Delhi'),
+('Meera Joshi','meera@example.com','9876500006','Nagpur'),
+('Rohan Das','rohan@example.com','9876500007','Kolkata'),
+('Sara Khan','sara@example.com','9876500008','Hyderabad'),
+('Vivaan Kulkarni','vivaan@example.com','9876500009','Pune'),
+('Tara Nair','tara@example.com','9876500010','Chennai'),
+('Arjun Verma','arjun@example.com','9876500011','Indore'),
+('Myra Singh','myra@example.com','9876500012','Jaipur'),
+('Neil Shah','neil@example.com','9876500013','Ahmedabad'),
+('Kiara Roy','kiara@example.com','9876500014','Mumbai'),
+('Aditya Bose','aditya@example.com','9876500015','Nagpur');
+
+INSERT INTO suppliers(supplier_name,contact_email,city) VALUES
+('TechSource India','sales@techsource.example','Mumbai'),
+('Digital Hub Distributors','contact@digitalhub.example','Pune'),
+('Gadget World Supply','hello@gadgetworld.example','Delhi'),
+('Smart Electronics Co','orders@smartelectronics.example','Bengaluru'),
+('NextGen Components','support@nextgen.example','Hyderabad');
+
+INSERT INTO products(supplier_id,product_name,category,unit_price,stock_quantity,reorder_level) VALUES
+(1,'AsterBook 14 Laptop','Laptops',58999,18,5),
+(2,'NovaBook Pro 16','Laptops',82999,7,3),
+(3,'PixelOne Smartphone','Mobiles',24999,35,8),
+(4,'Orbit X Smartphone','Mobiles',39999,22,6),
+(5,'Sonic Wireless Headphones','Audio',2999,50,10),
+(1,'BassMax Earbuds','Audio',1799,4,8),
+(2,'ViewPlus 27 Monitor','Monitors',18999,12,4),
+(3,'KeyPro Mechanical Keyboard','Accessories',4499,25,6),
+(4,'Glide Wireless Mouse','Accessories',1299,40,10),
+(5,'PowerGo 20000mAh','Accessories',1999,3,8),
+(1,'TabLite 10 Tablet','Tablets',18999,14,4),
+(2,'LaserPrint 220 Printer','Printers',11999,9,3),
+(3,'UltraHD Webcam','Accessories',3499,16,5),
+(4,'TypeC Docking Station','Accessories',5999,11,4),
+(5,'SmartWatch Active','Wearables',6999,20,5),
+(1,'Fitness Band Lite','Wearables',2499,30,7),
+(2,'Aero Router AX','Networking',5499,13,4),
+(3,'Mesh WiFi Node','Networking',7999,6,3),
+(4,'Portable SSD 1TB','Storage',8999,17,5),
+(5,'USB Drive 128GB','Storage',899,60,15);
+
+INSERT INTO orders(customer_id,order_date,order_status) VALUES
+(1,'2026-10-02 10:15:00','DELIVERED'),
+(2,'2026-10-04 12:20:00','DELIVERED'),
+(3,'2026-10-08 15:40:00','SHIPPED'),
+(4,'2026-10-12 09:10:00','DELIVERED'),
+(5,'2026-10-18 17:30:00','PROCESSING'),
+(6,'2026-11-01 11:00:00','DELIVERED'),
+(7,'2026-11-03 13:25:00','DELIVERED'),
+(8,'2026-11-06 16:00:00','SHIPPED'),
+(9,'2026-11-09 10:45:00','PLACED'),
+(10,'2026-11-14 14:15:00','DELIVERED'),
+(11,'2026-11-18 18:20:00','PROCESSING'),
+(12,'2026-11-21 09:35:00','DELIVERED'),
+(13,'2026-12-01 12:00:00','PLACED'),
+(14,'2026-12-03 15:10:00','SHIPPED'),
+(15,'2026-12-05 10:30:00','PLACED'),
+(1,'2026-12-06 11:45:00','PROCESSING'),
+(3,'2026-12-07 16:15:00','PLACED'),
+(6,'2026-12-08 13:05:00','DELIVERED'),
+(9,'2026-12-09 17:50:00','PLACED'),
+(12,'2026-12-10 09:25:00','PROCESSING');
+
+INSERT INTO order_items(order_id,product_id,quantity,unit_price) VALUES
+(1,1,1,58999),(1,5,1,2999),(2,3,1,24999),(2,8,1,4499),
+(3,2,1,82999),(3,9,1,1299),(4,4,1,39999),(4,6,2,1799),
+(5,7,1,18999),(5,13,1,3499),(6,11,1,18999),(6,16,1,2499),
+(7,5,2,2999),(7,10,1,1999),(8,14,1,5999),(8,17,1,5499),
+(9,12,1,11999),(9,20,2,899),(10,15,1,6999),(10,9,2,1299),
+(11,18,1,7999),(11,6,1,1799),(12,19,1,8999),(12,8,1,4499),
+(13,1,1,58999),(13,13,1,3499),(14,3,2,24999),(14,5,1,2999),
+(15,10,2,1999),(15,20,3,899),(16,7,1,18999),(16,14,1,5999),
+(17,4,1,39999),(17,16,1,2499),(18,8,1,4499),(18,9,1,1299),
+(19,2,1,82999),(19,17,1,5499),(20,11,1,18999),(20,6,1,1799);
+
+INSERT INTO payments(order_id,amount,payment_method,payment_status,paid_at) VALUES
+(1,61998,'UPI','SUCCESS','2026-10-02 10:20:00'),
+(2,29498,'CARD','SUCCESS','2026-10-04 12:25:00'),
+(3,84298,'NET_BANKING','SUCCESS','2026-10-08 15:45:00'),
+(4,43597,'UPI','SUCCESS','2026-10-12 09:15:00'),
+(5,22498,'CARD','PENDING',NULL),
+(6,21498,'UPI','SUCCESS','2026-11-01 11:05:00'),
+(7,7997,'CASH','SUCCESS','2026-11-03 13:30:00'),
+(8,11498,'UPI','SUCCESS','2026-11-06 16:05:00'),
+(9,13797,'CARD','FAILED',NULL),
+(10,9597,'UPI','SUCCESS','2026-11-14 14:20:00'),
+(11,9798,'CARD','PENDING',NULL),
+(12,13498,'NET_BANKING','SUCCESS','2026-11-21 09:40:00'),
+(13,62498,'UPI','PENDING',NULL),
+(14,52997,'CARD','SUCCESS','2026-12-03 15:15:00'),
+(15,6695,'CASH','SUCCESS','2026-12-05 10:35:00'),
+(16,24998,'UPI','PENDING',NULL),
+(17,42498,'CARD','PENDING',NULL),
+(18,5798,'UPI','SUCCESS','2026-12-08 13:10:00'),
+(19,88498,'NET_BANKING','PENDING',NULL),
+(20,20798,'UPI','PENDING',NULL);
